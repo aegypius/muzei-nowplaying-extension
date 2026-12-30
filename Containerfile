@@ -22,8 +22,8 @@
 # busybox httpd was measured returning 404 for the same request and is not a
 # substitute without generating index.html by hand.
 #
-# Pinned digest corresponds to docker.io/library/caddy:latest at caddy v2.11.4.
-FROM docker.io/library/caddy@sha256:98eb57d882ccd5213d1688764db10c1ca2c58a1ca3a6717a3411ad798f7a423a AS serve
+# Pinned digest corresponds to docker.io/library/caddy:latest at caddy v2.11.9.
+FROM docker.io/library/caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 AS serve
 
 # Port 8080 rather than 80 so the process can bind it as an unprivileged user --
 # docker runs these images with --user $(id -u), which cannot take a low port.
@@ -39,12 +39,12 @@ CMD ["caddy", "file-server", "--browse", "--root", "/srv", "--listen", ":8080"]
 # tooling is most tested against.
 #
 # Pinned digest corresponds to docker.io/library/eclipse-temurin:21-jdk.
-FROM docker.io/library/eclipse-temurin:21-jdk@sha256:57865c22b954cf920cb05a610af81d577e89783282514ba071e99c7357f6c769 AS toolchain
+FROM docker.io/library/eclipse-temurin:21-jdk@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d AS toolchain
 
 # Android SDK component versions. Note that API 37 ships as minor-versioned
 # platforms -- there is no `platforms;android-37`, only android-37.0 and .1.
-ARG CMDLINE_TOOLS_ZIP=commandlinetools-linux-15859902_latest.zip
-ARG CMDLINE_TOOLS_SHA1=040d3996a65543d22ec4bf73e4c37aa37a8d4af4
+ARG CMDLINE_TOOLS_ZIP=commandlinetools-linux-17093898_latest.zip
+ARG CMDLINE_TOOLS_SHA1=004febf4fc1c08a429c3a8bb9811ce5b48c69652
 ARG ANDROID_PLATFORM="platforms;android-37.0"
 ARG ANDROID_BUILD_TOOLS="build-tools;37.0.0"
 
