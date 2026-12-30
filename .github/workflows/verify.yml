@@ -54,7 +54,7 @@ jobs:
       # The committed wrapper jar is code every gradlew job runs before anything
       # else. Checked here against Gradle's published checksums, in the job every
       # gradlew job already waits on.
-      - uses: gradle/actions/wrapper-validation@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6.3.0
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
   test:
     needs: toolchain
