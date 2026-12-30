@@ -1,6 +1,6 @@
 [versions]
-agp = "9.3.1"
-kotlin = "2.4.10"
+agp = "9.5.3"
+kotlin = "2.5.0"
 
 # API 37 ships only as minor-versioned platforms, and the Containerfile installs
 # platforms;android-37.0 with build-tools;37.0.0. These must agree with it, or
@@ -17,7 +17,7 @@ muzeiApi = "3.4.2"
 
 # JUnit 5, not 6. JUnit 6.1.3 is current upstream, but kotlin-test-junit5 targets
 # the 5.x API; moving to 6 is a deliberate change, not a version bump.
-junit = "5.14.4"
+junit = "5.14.5"
 
 # A settings list is what AndroidX Preference exists for; Material supplies the
 # theme both screens use. See docs/adr/0010-androidx-for-the-settings-screen.md.
