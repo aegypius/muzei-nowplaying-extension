@@ -129,6 +129,35 @@ changelog for that version as the body.
 does, so running it by hand never reaches the remote. `just release` is the command
 that means "publish this".
 
+### Before you release
+
+1. If the merge changed the `Containerfile`, wait for the `toolchain image`
+   workflow. It commits the new image digest to `main`, and a release tagged
+   before that commit is built with the old image.
+2. Pull `main`, then run `just image` if the `Containerfile` changed. Nothing
+   rebuilds the local image for you.
+3. Check that there is something to bump. `cog bump --auto`, and so
+   `just release`, only counts `feat`, `fix` and breaking commits. For a release
+   made only of `build` or `ci` commits, run `just test`, then
+   `cog bump --patch`, then push `main` and the new tag.
+
+### After you release
+
+1. Check that the `release` workflow passed and that the GitHub Release has an
+   APK attached.
+2. Check that Obtainium offers the update, and that it installs over the existing
+   app.
+
+### If the release workflow fails
+
+- **A passing fault**, such as a network error: re-run the failed jobs with
+  `gh run rerun <run-id> --failed`.
+- **A fault in the code or the workflow**: fix it on `main` and release the next
+  patch version. Re-running builds the same tag, so it cannot pick up the fix. Do
+  not move the tag.
+
+### Getting a build onto a phone
+
 There are two ways to get a build onto a phone, and they coexist:
 
 - **A release.** Obtainium tracks the repository and installs the Release asset.
