@@ -2,6 +2,16 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.1.2 - 2026-12-30
+#### Documentation
+- write down the release procedure (#6) - (fb23df9) - Nicolas LAURENT
+#### Build system
+- upgrade Gradle, AGP, Kotlin and the pinned images (#5) - (86233b7) - Nicolas LAURENT
+#### Miscellaneous Chores
+- pin the toolchain image to a new digest - (e86473b) - github-actions[bot]
+
+- - -
+
 ## v0.1.1 - 2026-08-16
 #### Bug Fixes
 - harden the supply chain and cap the artwork buffer (#3) - (73b6867) - Nicolas LAURENT
